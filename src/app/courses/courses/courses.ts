@@ -6,20 +6,23 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-courses',
-  imports: [MatTableModule, MatCardModule, MatIconModule, MatButtonModule, MatToolbarModule],
+  imports: [MatTableModule, MatCardModule, MatIconModule, MatButtonModule, MatToolbarModule, MatProgressSpinnerModule],
   templateUrl: './courses.html',
   styleUrl: './courses.scss',
   standalone: true,
 })
 export class Courses implements OnInit {
   private destroyRef = inject(DestroyRef);
-  // courses: Observable<Course[]>; 1. forma de fazer
-  courses = signal<Course[]>([]);
+
+
+  // courses$: Observable<Course[]>; 1. forma de fazer
+  courses = signal<Course[] | null>(null);
 
   displayedColumns = ['name', 'category'];
 
@@ -29,7 +32,7 @@ export class Courses implements OnInit {
 
   ngOnInit(): void {
     this.courseService.list()
-    .pipe(takeUntilDestroyed(this.destroyRef)) //Limpar memoryLeak sem uso do ngOnDestroy
-    .subscribe((response) => this.courses.set(response));
+    .pipe(takeUntilDestroyed(this.destroyRef)) //Limpar memoryLeak e fechar component sem uso do ngOnDestroy
+    .subscribe((response) => {this.courses.set(response), console.log(response)});
   }
 }

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Course } from '../model/courseModel';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { delay, first, Observable, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -17,7 +17,7 @@ export class CoursesService {
   list(): Observable<Course[]> {
     return this.http.get<Course[]>(this.API)
     .pipe(
-      tap(courses => console.log(courses))
+      delay(5000)
     );
   }
 }

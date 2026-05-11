@@ -1,11 +1,15 @@
 <mat-card class="example-card" appearance="outlined">
-  <mat-card-content>
+
+
+
+<mat-card-content>
 
     <mat-toolbar style="background-color: var(--mat-sys-primary); color: var(--mat-sys-on-tertiary);">
       <span>Cursos disponiveis</span>
     </mat-toolbar>
 
-    <table mat-table [dataSource]="courses()" class="mat-elevation-z8">
+    @if (courses()) {
+    <table mat-table [dataSource]="courses()!" class="mat-elevation-z8">
       <!-- Name Column -->
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef>Curso</th>
@@ -22,6 +26,10 @@
       <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
     </table>
 
-  </mat-card-content>
+    } @else {
+      <mat-spinner class="mat-spinner" [diameter]="60"></mat-spinner>
+    }
+    </mat-card-content>
+
 </mat-card>
 
